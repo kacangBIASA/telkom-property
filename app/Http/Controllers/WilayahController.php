@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Wilayah;
+use App\Models\Perhitungan;
 use Illuminate\Http\Request;
 
 class WilayahController extends Controller
@@ -23,10 +24,11 @@ class WilayahController extends Controller
         return back()->with('ok', 'Wilayah diperbarui.');
     }
 
-    public function destroy(Wilayah $wilayah)
+       public function destroy(Wilayah $wilayah)
     {
-        if ($wilayah->aset()->exists()) {
-            return back()->withErrors(['hapus' => 'Wilayah masih memiliki aset.']);
+        // Aset yang di-soft-delete dan riwayat perhitungan tetap merujuk wilayah (foreign key).
+        if ($wilayah->aset()->withTrashed()->exists() || Perhitungan::where('filter_wilayah_id', $wilayah->id)->exists()) {
+            return back()->withErrors(['hapus' => 'Wilayah masih dipakai data aset (termasuk yang sudah dihapus) atau riwayat perhitungan.']);
         }
         $wilayah->delete();
 

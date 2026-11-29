@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Aset;
 use App\Models\User;
+use App\Models\Wilayah;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -90,5 +91,16 @@ class DataPublikTest extends TestCase
         $this->assertSame(1, $a->gambar()->count());
         $this->assertFileDoesNotExist(public_path($g->path));
         $a->gambar->each(fn ($x) => @unlink(public_path($x->path)));
+    }
+
+        public function test_wilayah_dengan_aset_terhapus_tidak_bisa_dihapus(): void
+    {
+        $u = $this->admin();
+        $w = Wilayah::create(['nama_wilayah' => 'Uji', 'kabupaten' => 'Uji']);
+        Aset::create(['wilayah_id' => $w->id, 'kode_aset' => 'U-1', 'nama_aset' => 'Aset Uji', 'jenis' => 'gedung',
+            'luas_tanah' => 10, 'luas_gedung' => 10, 'lebar_jalan' => 5, 'status_utilisasi' => 'terpakai'])->delete();
+
+        $this->actingAs($u)->delete("/wilayah/{$w->id}")->assertSessionHasErrors('hapus');
+        $this->assertModelExists($w);
     }
 }
