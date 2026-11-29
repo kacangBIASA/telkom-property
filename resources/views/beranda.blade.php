@@ -10,7 +10,7 @@
                     <a href="{{ route('prioritas') }}" class="inline-flex items-center gap-2 rounded-lg border border-white/50 bg-white/5 px-6 py-3 text-[15px] font-semibold transition hover:bg-white/10">Peringkat Prioritas</a>
                 </div>
                 <div class="flex gap-6 pt-2 text-xs font-medium text-white/70">
-                    <span>✓ {{ $idle }} aset terdata</span><span>✓ Bobot objektif Entropy</span>
+                    <span>✓ {{ $idle }} aset idle terdata</span><span>✓ Bobot objektif Entropy</span>
                     @if ($p)<span>✓ Diperbarui {{ $p->created_at->format('d/m/Y') }}</span>@endif
                 </div>
             </div>

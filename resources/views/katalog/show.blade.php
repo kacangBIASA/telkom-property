@@ -30,7 +30,7 @@
                     <h1 class="text-2xl font-bold leading-snug">{{ $aset->nama_aset }}</h1>
                     <p class="flex items-center gap-1.5 text-sm text-gray-500"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>{{ $aset->wilayah->nama_wilayah }} · {{ $aset->alamat }}</p>
                     <div class="rounded-xl bg-blush p-4">
-                        <div class="mb-1.5 flex justify-between text-xs"><span class="text-gray-500">Utilisasi idle gedung</span><b class="text-tel">{{ number_format($aset->persen_idle, 1, ',', '.') }}%</b></div>
+                        <div class="mb-1.5 flex justify-between text-xs"><span class="text-gray-500">Porsi ruang idle</span><b class="text-tel">{{ number_format($aset->persen_idle, 1, ',', '.') }}%</b></div>
                         <div class="h-2.5 w-full overflow-hidden rounded-full bg-tel/15"><div class="h-full rounded-full bg-tel" style="width: {{ min(100, $aset->persen_idle) }}%"></div></div>
                         <p class="mt-2 text-xs text-gray-500">{{ number_format($aset->luas_idle, 2, ',', '.') }} m² ruang idle dari {{ $aset->jenis === 'gedung' ? $aset->luas_gedung : $aset->luas_tanah }} m² total</p>
                     </div>
