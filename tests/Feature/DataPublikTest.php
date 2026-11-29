@@ -15,6 +15,13 @@ class DataPublikTest extends TestCase
 {
     use RefreshDatabase;
 
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite(); // tes tidak bergantung pada hasil `npm run build`
+    }
+
     private function admin(): User
     {
         $this->seed(DatabaseSeeder::class);
