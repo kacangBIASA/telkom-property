@@ -122,4 +122,10 @@ class DataPublikTest extends TestCase
         $this->get("/katalog/{$aset->id}")->assertOk()
             ->assertViewHas('lainnya', fn ($lainnya) => $lainnya->isNotEmpty() && $lainnya->every(fn ($x) => $x->wilayah_id === $aset->wilayah_id));
     }
+
+        public function test_username_tidak_valid_menampilkan_pesan_indonesia(): void
+    {
+        $this->actingAs($this->admin())->put('/profil', ['name' => 'Admin', 'username' => 'ada spasi'])
+            ->assertSessionHasErrors(['username' => 'Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.']);
+    }
 }
