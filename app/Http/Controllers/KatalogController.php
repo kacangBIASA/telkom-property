@@ -11,19 +11,23 @@ use Illuminate\Http\Request;
 /** Halaman publik (tanpa login): katalog aset. Catatan internal (keterangan) tidak ditampilkan. */
 class KatalogController extends Controller
 {
-    private function query(Request $r)
+        private function query(Request $r, bool $pakaiStatus = true)
     {
         return Aset::with('wilayah', 'gambar')
             ->when($r->q, fn ($q, $v) => $q->where(fn ($w) => $w->where('nama_aset', 'like', "%$v%")->orWhere('alamat', 'like', "%$v%")))
             ->when($r->jenis, fn ($q, $v) => $q->where('jenis', $v))
-            ->when($r->status, fn ($q, $v) => $q->where('status_utilisasi', $v))
+            ->when($pakaiStatus ? $r->status : null, fn ($q, $v) => $q->where('status_utilisasi', $v))
             ->when($r->wilayah_id, fn ($q, $v) => $q->where('wilayah_id', $v))
             ->orderBy('nama_aset');
     }
 
-    public function index(Request $r)
+        public function index(Request $r)
     {
-        return view('katalog.index', ['items' => $this->query($r)->get(), 'wilayah' => Wilayah::orderBy('nama_wilayah')->get()]);
+        return view('katalog.index', [
+            'items' => $this->query($r)->get(),
+            'semua' => $this->query($r, false)->get(), // dasar angka pada tombol status
+            'wilayah' => Wilayah::orderBy('nama_wilayah')->get(),
+        ]);
     }
 
     public function show(Aset $aset)

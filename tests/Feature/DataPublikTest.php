@@ -103,4 +103,14 @@ class DataPublikTest extends TestCase
         $this->actingAs($u)->delete("/wilayah/{$w->id}")->assertSessionHasErrors('hapus');
         $this->assertModelExists($w);
     }
+
+        public function test_angka_tombol_status_tetap_saat_disaring(): void
+    {
+        $this->admin();
+        $html = $this->get('/katalog?status=kosong')->assertOk()->getContent();
+
+        foreach (['Semua' => 17, 'Kosong' => 3, 'Sebagian' => 13] as $label => $angka) {
+            $this->assertMatchesRegularExpression('/'.$label.'<span[^>]*>'.$angka.'<\/span>/', $html);
+        }
+    }
 }

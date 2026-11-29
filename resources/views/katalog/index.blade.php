@@ -19,7 +19,7 @@
 
         <div class="flex items-center gap-2">
             @php $status = request('status'); @endphp
-            @foreach ([['', 'Semua', $items->count()], ['kosong', 'Kosong', $items->where('status_utilisasi', 'kosong')->count()], ['sebagian', 'Sebagian', $items->where('status_utilisasi', 'sebagian')->count()]] as [$v, $l, $n])
+                        @foreach ([['', 'Semua', $semua->count()], ['kosong', 'Kosong', $semua->where('status_utilisasi', 'kosong')->count()], ['sebagian', 'Sebagian', $semua->where('status_utilisasi', 'sebagian')->count()]] as [$v, $l, $n])
                 <a href="{{ request()->fullUrlWithQuery(['status' => $v ?: null]) }}" class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition {{ $status === $v || (!$status && !$v) ? 'bg-ink text-white' : 'border border-line bg-white text-ink hover:bg-blush' }}">
                     {{ $l }}<span class="rounded-full px-1.5 text-xs {{ $status === $v || (!$status && !$v) ? 'bg-white/20' : 'bg-blush text-gray-500' }}">{{ $n }}</span>
                 </a>
