@@ -40,7 +40,7 @@ class KatalogController extends Controller
             'p' => $p, 'hasil' => $hasil,
             'kriteria' => $p?->detail()->with('kriteria')->where('aset_id', $aset->id)->get() ?? collect(),
             'bobot' => $p?->bobot()->with('kriteria')->orderBy('kriteria_id')->get() ?? collect(),
-            'lainnya' => Aset::alternatif()->where('id', '!=', $aset->id)->with('wilayah')->inRandomOrder()->limit(3)->get(),
+            'lainnya' => Aset::alternatif()->where('wilayah_id', $aset->wilayah_id)->where('id', '!=', $aset->id)->with('wilayah')->inRandomOrder()->limit(3)->get(),
         ]);
     }
 

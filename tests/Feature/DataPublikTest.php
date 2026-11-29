@@ -113,4 +113,13 @@ class DataPublikTest extends TestCase
             $this->assertMatchesRegularExpression('/'.$label.'<span[^>]*>'.$angka.'<\/span>/', $html);
         }
     }
+
+        public function test_rekomendasi_hanya_dari_wilayah_yang_sama(): void
+    {
+        $this->admin();
+        $aset = Aset::where('kode_aset', 'TKS-001')->firstOrFail();
+
+        $this->get("/katalog/{$aset->id}")->assertOk()
+            ->assertViewHas('lainnya', fn ($lainnya) => $lainnya->isNotEmpty() && $lainnya->every(fn ($x) => $x->wilayah_id === $aset->wilayah_id));
+    }
 }
